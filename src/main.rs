@@ -62,6 +62,7 @@ impl RenderState {
                 power_preference: wgpu::PowerPreference::default(),
                 force_fallback_adapter: false,
                 compatible_surface: Some(&surface),
+                apply_limit_buckets: false,
             })
             .await
             .unwrap();
@@ -80,6 +81,7 @@ impl RenderState {
         let surface_configs = SurfaceConfiguration {
             usage: TextureUsages::RENDER_ATTACHMENT,
             format: preferred_format,
+            color_space: wgpu::SurfaceColorSpace::Auto,
             width: size.width,
             height: size.height,
             present_mode: wgpu::PresentMode::Fifo,
@@ -310,7 +312,7 @@ impl App {
             .canvas_pass
             .render(&frame_tex_view, None, &mut encoder);
         render_state.queue.submit(std::iter::once(encoder.finish()));
-        frame.present();
+        render_state.queue.present(frame);
         Some(())
     }
 }

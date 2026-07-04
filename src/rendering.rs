@@ -6,6 +6,8 @@ use crate::data::{CanvasShaderUniforms, Uniforms};
 use crate::geometries::{Mesh3, Rectangle};
 use crate::shading::Tex;
 use crate::utils::{create_cube_fbo, load_example_transfer_function};
+use glam::camera::rh::proj::directx::perspective;
+use glam::camera::rh::view::look_at_mat4;
 use std::num::NonZeroU32;
 
 // The coordinate system in Wgpu is based on DirectX, and Metal's coordinate systems.
@@ -51,8 +53,8 @@ pub struct Camera {
 
 impl Camera {
     pub fn build_view_projection_matrix(&self, model_transformation: Mat4) -> Mat4 {
-        let view = Mat4::look_at_rh(self.eye, self.center, self.up);
-        let proj = Mat4::perspective_rh(self.fovy.to_radians(), self.aspect, self.znear, self.zfar);
+        let view = look_at_mat4(self.eye, self.center, self.up);
+        let proj = perspective(self.fovy.to_radians(), self.aspect, self.znear, self.zfar);
         proj * view * model_transformation
     }
 }
@@ -175,7 +177,7 @@ impl D3Pass {
                 module: &shader_module,
                 entry_point: Some("vertex_shader"),
                 compilation_options: Default::default(),
-                buffers: &[cube.vertex_desc()],
+                buffers: &[Some(cube.vertex_desc())],
             },
             fragment: Some(FragmentState {
                 module: &shader_module,
@@ -569,7 +571,7 @@ impl CanvasPass {
                 module: &shader_module,
                 entry_point: Some("vertex_shader"),
                 compilation_options: Default::default(),
-                buffers: &[canvas.vertex_desc()],
+                buffers: &[Some(canvas.vertex_desc())],
             },
             fragment: Some(FragmentState {
                 module: &shader_module,
