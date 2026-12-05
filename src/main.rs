@@ -74,6 +74,7 @@ impl RenderState {
                 experimental_features: Default::default(),
                 memory_hints: MemoryHints::Performance,
                 trace: Default::default(),
+                default_queue: Default::default(),
             })
             .await
             .unwrap();
@@ -100,6 +101,7 @@ impl RenderState {
             mip_level_count: None,
             base_array_layer: 0,
             array_layer_count: None,
+            swizzle: Default::default(),
         };
         // rendering configurations
         let camera = Camera {

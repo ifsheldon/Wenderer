@@ -42,6 +42,7 @@ impl Tex {
             format,
             usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
             view_formats: &[format],
+            texture_binding_view_dimension: None,
         };
         let texture = device.create_texture(&desc);
         queue.write_texture(
@@ -94,6 +95,7 @@ impl Tex {
             format,
             usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
             view_formats: &[format],
+            texture_binding_view_dimension: None,
         };
         let texture = device.create_texture(&desc);
         queue.write_texture(
@@ -153,6 +155,7 @@ impl Tex {
             format,
             usage: TextureUsages::RENDER_ATTACHMENT | TextureUsages::TEXTURE_BINDING,
             view_formats: &[format],
+            texture_binding_view_dimension: None,
         };
         let texture = device.create_texture(&desc);
         let view = texture.create_view(&TextureViewDescriptor::default());
@@ -200,6 +203,7 @@ impl Tex {
             format: *format,
             usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
             view_formats: &[*format],
+            texture_binding_view_dimension: None,
         });
         let view = texture.create_view(&TextureViewDescriptor::default());
         let sampler = device.create_sampler(&SamplerDescriptor {
@@ -243,6 +247,7 @@ impl Tex {
             format,
             usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
             view_formats: &[format],
+            texture_binding_view_dimension: None,
         });
 
         queue.write_texture(

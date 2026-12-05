@@ -1,6 +1,6 @@
 [package]
 name = "wenderer"
-version = "0.7.0"
+version = "0.8.0"
 authors = ["feng liang <feng.liang@alumni.kaust.edu.sa>"]
 edition = "2024"
 
@@ -9,9 +9,9 @@ edition = "2024"
 [dependencies]
 image = "0.25"
 winit = "0.30"
-glam = { version = "0.33", features = ["bytemuck"] }
+glam = { version = "0.34", features = ["bytemuck"] }
 env_logger = "0.11"
-wgpu = "30.0"
+wgpu = "31.0"
 futures = "0.3"
 anyhow = "1.0"
 bytemuck = { version = "1.24", features = ["derive"] }
